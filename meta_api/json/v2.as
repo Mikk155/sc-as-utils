@@ -1061,6 +1061,18 @@ namespace meta_api
                 err = Deserializer.ErrorCode;
                 return result;
             }
+
+            /**
+            *   @brief Deserialize JSON text or a file into a JSON value and report the result code.
+            *   @param str JSON text to parse, or a recognized JSON filename to load.
+            *   @param err Receives the error code describing the deserialization result.
+            **/
+            meta_api::json::v2::json@ Deserialize( const string&in str, meta_api::json::Error&out err = void )
+            {
+                meta_api::json::v2::json@ obj;
+                Deserialize( str, obj, err );
+                return obj;
+            }
         } // v2
     } // json
 } // meta_api

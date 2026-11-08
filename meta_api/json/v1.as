@@ -249,6 +249,13 @@ namespace meta_api
                 err = Deserializer.ErrorCode;
                 return result;
             }
+
+            dictionary@ Deserialize( const string&in str, meta_api::json::Error&out err )
+            {
+                dictionary obj;
+                Deserialize( str, obj, err );
+                return @obj;
+            }
         }
     }
 }
