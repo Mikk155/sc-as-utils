@@ -44,6 +44,13 @@ namespace Logger
     funcdef bool PrintCallback( string&in, const Level&in );
 
     /**
+     * @brief Receives a logger that has just been created.
+     *
+     * The callback is invoked by FirstOrDefault after the given logger name was not found and one is created.
+     */
+    funcdef void LoggerCreatedCallback( const string&in, Logger@ );
+
+    /**
      * @brief Global options used by every logger and level.
      *
      * Configuration uses a fluent interface, so setters can be chained.
@@ -71,6 +78,18 @@ namespace Logger
          */
         Configuration@ SetCallback( PrintCallback@ callback ) {
             @this.Callback = callback;
+            return this;
+        }
+
+        /** @brief Destination invoked for every Logger that is created. */
+        LoggerCreatedCallback@ CreatedCallback;
+
+        /**
+         * @brief Sets the destination callback for Logger creation.
+         * @param callback Function that receives the created Logger.
+         */
+        Configuration@ SetCreatedCallback( LoggerCreatedCallback@ createdCallback ) {
+            @this.CreatedCallback = createdCallback;
             return this;
         }
 
@@ -140,6 +159,19 @@ namespace Logger
          */
         Configuration@ SetPrefixWithGlobalName( bool prefixWithGlobalName ) {
             this.PrefixWithGlobalName = prefixWithGlobalName;
+            return this;
+        }
+
+        /** @brief Disables all loggers. in reality it just doesn't store loggers, loggers can still be created but if not stored in a string reference the GC removes them.*/
+        bool DisableAllLoggers = false;
+
+        /**
+         * @brief Enables or disables the global-name message prefix.
+         * @param prefixWithGlobalName Whether to include @ref GlobalName.
+         */
+        Configuration@ SetDisableAllLoggers( bool disableAllLoggers ) {
+            Shutdown();
+            this.DisableAllLoggers = disableAllLoggers;
             return this;
         }
 
@@ -599,21 +631,31 @@ namespace Logger
      */
     weakref<Logger> FirstOrDefault( string&in loggerName = String::EMPTY_STRING )
     {
+        weakref<Logger> loggerRef;
+
         Logger@ logger;
         string labelName = ( loggerName.IsEmpty() ? "global" : loggerName );
 
         if( !LoggerDictionary().get( labelName, @logger ) || logger is null )
         {
             @logger = Logger();
-            @LoggerDictionary()[ labelName ] = logger;
+
+            if( !loggerName.IsEmpty() )
+            {
+                logger.SetName( loggerName );
+            }
+
+            if( Logger::Config.CreatedCallback !is null )
+            {
+                Logger::Config.CreatedCallback( loggerName, logger );
+            }
+
+            if( !Config.DisableAllLoggers )
+            {
+                @LoggerDictionary()[ labelName ] = logger;
+            }
         }
 
-        if( !loggerName.IsEmpty() )
-        {
-            logger.SetName( loggerName );
-        }
-
-        weakref<Logger> loggerRef;
         loggerRef.opHndlAssign( logger );
 
         return loggerRef;
@@ -797,42 +839,42 @@ class Logger : Logger::Base
     }
 
     /** @brief Trace level, disabled by default. */
-    protected Logger::Level m_trace( "trace", this, Logger::Config.DefaultState );
+    Logger::Level m_trace( "trace", this, Logger::Config.DefaultState );
     /** @brief Gets the trace level. @return The trace level. */
     const Logger::Level& get_trace() const property {
         return this.m_trace;
     }
 
     /** @brief Debug level, disabled by default. */
-    protected Logger::Level m_debug( "debug", this, Logger::Config.DefaultState );
+    Logger::Level m_debug( "debug", this, Logger::Config.DefaultState );
     /** @brief Gets the debug level. @return The debug level. */
     const Logger::Level& get_debug() const property {
         return this.m_debug;
     }
 
     /** @brief Info level, disabled by default. */
-    protected Logger::Level m_info( "info", this, Logger::Config.DefaultState );
+    Logger::Level m_info( "info", this, Logger::Config.DefaultState );
     /** @brief Gets the info level. @return The info level. */
     const Logger::Level& get_info() const property {
         return this.m_info;
     }
 
     /** @brief Warning level, enabled by default. */
-    protected Logger::Level m_warning( "warning", this, true );
+    Logger::Level m_warning( "warning", this, true );
     /** @brief Gets the warning level. @return The warning level. */
     const Logger::Level& get_warning() const property {
         return this.m_warning;
     }
 
     /** @brief Error level, enabled by default. */
-    protected Logger::Level m_error( "error", this, true );
+    Logger::Level m_error( "error", this, true );
     /** @brief Gets the error level. @return The error level. */
     const Logger::Level& get_error() const property {
         return this.m_error;
     }
 
     /** @brief Critical level, enabled by default. */
-    protected Logger::Level m_critical( "critical", this, true );
+    Logger::Level m_critical( "critical", this, true );
     /** @brief Gets the critical level. @return The critical level. */
     const Logger::Level& get_critical() const property {
         return this.m_critical;
