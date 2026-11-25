@@ -1,3 +1,6 @@
+# 24/11/2026
+- Added Player::ScreenFade class builder for ease of use of concurrent screen fade effects with additional settings.
+
 # 05/11/2026
 - Added a case-sensitive option at String::from_bool
 - Added a new class Entity/Entity which is a wrapper to EHandle for ease of use

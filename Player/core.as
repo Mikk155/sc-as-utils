@@ -30,3 +30,4 @@
 #include "IsFacing"
 #include "MultiTouch"
 #include "RespawnPlayer"
+#include "ScreenFade"
