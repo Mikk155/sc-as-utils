@@ -45,10 +45,6 @@ namespace FFADE
      * @brief Scales from the primary color to the secondary color during fade-in.
      */
     const uint16 FFADE_SCALE = ( FFADE_QUEUE * 2 );
-    /**
-     * @brief Merges this fade's color with the currently active fade, if any.
-     */
-    const uint16 FFADE_MERGE = ( FFADE_SCALE * 2 );
 }
 
 namespace Player
@@ -313,8 +309,6 @@ namespace Player
 
         /** @brief Primary red, green, blue, and alpha components. */
         uint8[] m_colour(4);
-        /** @brief Secondary red, green, blue, and alpha components. */
-        uint8[] m_colour2(4);
 
         /** @brief Primary red component. */
         const uint8 get_Red() property
@@ -335,26 +329,6 @@ namespace Player
         const uint8 get_Alpha() property
         {
             return this.m_colour[3];
-        }
-        /** @brief Secondary red component. */
-        const uint8 get_Red2() property
-        {
-            return this.m_colour2[0];
-        }
-        /** @brief Secondary green component. */
-        const uint8 get_Green2() property
-        {
-            return this.m_colour2[1];
-        }
-        /** @brief Secondary blue component. */
-        const uint8 get_Blue2() property
-        {
-            return this.m_colour2[2];
-        }
-        /** @brief Secondary alpha component. */
-        const uint8 get_Alpha2() property
-        {
-            return this.m_colour2[3];
         }
 
         /**
@@ -386,15 +360,6 @@ namespace Player
         }
 
         /**
-         * @brief Sets the secondary RGBA color.
-         * @param rgba Secondary RGBA color.
-         */
-        ScreenFade@ SetColour2( const RGBA&in rgba )
-        {
-            return this.SetColor( { rgba.r, rgba.g, rgba.b, rgba.a }, this.m_colour2 );
-        }
-
-        /**
          * @brief Sets the primary RGB color.
          * @param rgb Primary RGB color.
          * @param a Alpha component. Defaults to 255.
@@ -402,16 +367,6 @@ namespace Player
         ScreenFade@ SetColor( const Vector&in rgb, uint8 a = 255 )
         {
             return this.SetColor( { int(rgb[0]), int(rgb[1]), int(rgb[2]), a }, this.m_colour );
-        }
-
-        /**
-         * @brief Sets the secondary RGB color.
-         * @param rgb Secondary RGB color.
-         * @param a Alpha component. Defaults to 255.
-         */
-        ScreenFade@ SetColour2( const Vector&in rgb, uint8 a = 255 )
-        {
-            return this.SetColor( { int(rgb[0]), int(rgb[1]), int(rgb[2]), a }, this.m_colour2 );
         }
 
         /**
@@ -427,33 +382,12 @@ namespace Player
         }
 
         /**
-         * @brief Sets the secondary RGBA components.
-         * @param r Red component. Defaults to 0.
-         * @param g Green component. Defaults to 0.
-         * @param b Blue component. Defaults to 0.
-         * @param a Alpha component. Defaults to 255.
-         */
-        ScreenFade@ SetColour2( uint8 r = 0, uint8 g = 0, uint8 b = 0, uint8 a = 255 )
-        {
-            return this.SetColor( { r, g, b, a }, this.m_colour2 );
-        }
-
-        /**
          * @brief Sets the primary RGBA components from an array.
          * @param rgba Source component array.
          */
         ScreenFade@ SetColor( uint8[] rgba )
         {
             return this.SetColor( rgba, this.m_colour );
-        }
-
-        /**
-         * @brief Sets the secondary RGBA components from an array.
-         * @param rgba Source component array.
-         */
-        ScreenFade@ SetColour2( uint8[] rgba )
-        {
-            return this.SetColor( rgba, this.m_colour2 );
         }
 
         /**
