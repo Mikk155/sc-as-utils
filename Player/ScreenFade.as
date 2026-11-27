@@ -33,13 +33,12 @@ namespace FFADE
     /**
      * @brief Prevents another fade from overriding this one unless it has a higher priority.
      */
-    const uint16 FFADE_INMUTABLE = ( FFADE::FFADE_STAYOUT * 2 );
+    const uint16 FFADE_INMUTABLE = ( FFADE_INOUT * 2 );
     /**
      * @brief Queues the fade until the current fade finishes.
      *
      * If the active fade is immutable, its priority is compared with
-     * @ref Player::ScreenFade::Priority. A higher-priority fade plays
-     * immediately instead of being queued.
+     * @ref Player::ScreenFade::Priority. A higher or equal priority level fade plays immediately instead of being queued.
      */
     const uint16 FFADE_QUEUE = ( FFADE_INMUTABLE * 2 );
     /**
@@ -123,7 +122,8 @@ namespace Player
          * This helper avoids AngelScript confusion between the namespace name and the class name.
          * Reason: No matching signatures to 'Player::ScreenFade()'
          */
-        ScreenFade@ Create() {
+        ScreenFade@ Create()
+        {
             return ScreenFade();
         }
     }
@@ -163,7 +163,7 @@ namespace Player
          */
         ScreenFade@ SetPlayer( CBasePlayer@ player )
         {
-            this.m_players.insertLast( EHandle(player) );
+            this.m_players.insertLast( EHandle( player ) );
             return this;
         }
 
@@ -226,31 +226,42 @@ namespace Player
         float[] m_duration(4);
 
         /** @brief Fade-in duration in seconds. */
-        float get_FadeInTime() property {
+        float get_FadeInTime() property
+        {
             return this.m_duration[0];
         }
 
         /** @brief Hold duration in seconds. */
-        float get_FadeHoldTime() property {
+        float get_FadeHoldTime() property
+        {
             return this.m_duration[1];
         }
 
         /** @brief Fade-out duration in seconds (Only FFADE_INOUT). */
-        float get_FadeOutTime() property {
+        float get_FadeOutTime() property
+        {
             return this.m_duration[2];
         }
 
         /**
          * @brief Absolute engine time when the fade started, or 0 if it has not been sent.
          */
-        float get_FadeStartTime() property {
+        float get_FadeStartTime() property
+        {
             return this.m_duration[3];
+        }
+
+        /**
+         * @brief Is this fade sent with @ref FFADE::FFADE_STAYOUT?
+         */
+        bool get_IsStayOut() property
+        {
+            return ( this.FadeDuration == -1 );
         }
 
         /**
          * @brief Total duration time, or -1 for a @ref FFADE::FFADE_STAYOUT fade.
          */
-        /** @brief Total configured fade duration in seconds. not absolute time. */
         float get_FadeDuration() property
         {
             if( ( this.flags & FFADE::FFADE_STAYOUT ) != 0 )
@@ -269,6 +280,9 @@ namespace Player
          */
         float get_FadeEndTime() property
         {
+            if( ( this.flags & FFADE::FFADE_STAYOUT ) != 0 )
+                return -1;
+
             return this.FadeStartTime + this.FadeDuration;
         }
 
@@ -278,7 +292,8 @@ namespace Player
         /**
          * @brief Whether this fade has been sent at least once.
          */
-        bool get_Sent() property {
+        bool get_Sent() property
+        {
             return ( this.SentTimes > 0 );
         }
 
@@ -302,22 +317,45 @@ namespace Player
         uint8[] m_colour2(4);
 
         /** @brief Primary red component. */
-        const uint8 get_Red() property { return this.m_colour[0]; }
+        const uint8 get_Red() property
+        {
+            return this.m_colour[0];
+        }
         /** @brief Primary green component. */
-        const uint8 get_Green() property { return this.m_colour[1]; }
+        const uint8 get_Green() property
+        {
+            return this.m_colour[1];
+        }
         /** @brief Primary blue component. */
-        const uint8 get_Blue() property { return this.m_colour[2]; }
+        const uint8 get_Blue() property
+        {
+            return this.m_colour[2];
+        }
         /** @brief Primary alpha component. */
-        const uint8 get_Alpha() property { return this.m_colour[3]; }
-
+        const uint8 get_Alpha() property
+        {
+            return this.m_colour[3];
+        }
         /** @brief Secondary red component. */
-        const uint8 get_Red2() property { return this.m_colour2[0]; }
+        const uint8 get_Red2() property
+        {
+            return this.m_colour2[0];
+        }
         /** @brief Secondary green component. */
-        const uint8 get_Green2() property { return this.m_colour2[1]; }
+        const uint8 get_Green2() property
+        {
+            return this.m_colour2[1];
+        }
         /** @brief Secondary blue component. */
-        const uint8 get_Blue2() property { return this.m_colour2[2]; }
+        const uint8 get_Blue2() property
+        {
+            return this.m_colour2[2];
+        }
         /** @brief Secondary alpha component. */
-        const uint8 get_Alpha2() property { return this.m_colour2[3]; }
+        const uint8 get_Alpha2() property
+        {
+            return this.m_colour2[3];
+        }
 
         /**
          * @brief Copies up to four color components into an output array.
@@ -342,7 +380,8 @@ namespace Player
          * @brief Sets the primary RGBA color.
          * @param rgba Primary RGBA color.
          */
-        ScreenFade@ SetColor( const RGBA&in rgba ) {
+        ScreenFade@ SetColor( const RGBA&in rgba )
+        {
             return this.SetColor( { rgba.r, rgba.g, rgba.b, rgba.a }, this.m_colour );
         }
 
@@ -350,7 +389,8 @@ namespace Player
          * @brief Sets the secondary RGBA color.
          * @param rgba Secondary RGBA color.
          */
-        ScreenFade@ SetColour2( const RGBA&in rgba ) {
+        ScreenFade@ SetColour2( const RGBA&in rgba )
+        {
             return this.SetColor( { rgba.r, rgba.g, rgba.b, rgba.a }, this.m_colour2 );
         }
 
@@ -359,7 +399,8 @@ namespace Player
          * @param rgb Primary RGB color.
          * @param a Alpha component. Defaults to 255.
          */
-        ScreenFade@ SetColor( const Vector&in rgb, uint8 a = 255 ) {
+        ScreenFade@ SetColor( const Vector&in rgb, uint8 a = 255 )
+        {
             return this.SetColor( { int(rgb[0]), int(rgb[1]), int(rgb[2]), a }, this.m_colour );
         }
 
@@ -368,7 +409,8 @@ namespace Player
          * @param rgb Secondary RGB color.
          * @param a Alpha component. Defaults to 255.
          */
-        ScreenFade@ SetColour2( const Vector&in rgb, uint8 a = 255 ) {
+        ScreenFade@ SetColour2( const Vector&in rgb, uint8 a = 255 )
+        {
             return this.SetColor( { int(rgb[0]), int(rgb[1]), int(rgb[2]), a }, this.m_colour2 );
         }
 
@@ -379,7 +421,8 @@ namespace Player
          * @param b Blue component. Defaults to 0.
          * @param a Alpha component. Defaults to 255.
          */
-        ScreenFade@ SetColor( uint8 r = 0, uint8 g = 0, uint8 b = 0, uint8 a = 255 ) {
+        ScreenFade@ SetColor( uint8 r = 0, uint8 g = 0, uint8 b = 0, uint8 a = 255 )
+        {
             return this.SetColor( { r, g, b, a }, this.m_colour );
         }
 
@@ -390,7 +433,8 @@ namespace Player
          * @param b Blue component. Defaults to 0.
          * @param a Alpha component. Defaults to 255.
          */
-        ScreenFade@ SetColour2( uint8 r = 0, uint8 g = 0, uint8 b = 0, uint8 a = 255 ) {
+        ScreenFade@ SetColour2( uint8 r = 0, uint8 g = 0, uint8 b = 0, uint8 a = 255 )
+        {
             return this.SetColor( { r, g, b, a }, this.m_colour2 );
         }
 
@@ -398,7 +442,8 @@ namespace Player
          * @brief Sets the primary RGBA components from an array.
          * @param rgba Source component array.
          */
-        ScreenFade@ SetColor( uint8[] rgba ) {
+        ScreenFade@ SetColor( uint8[] rgba )
+        {
             return this.SetColor( rgba, this.m_colour );
         }
 
@@ -406,7 +451,8 @@ namespace Player
          * @brief Sets the secondary RGBA components from an array.
          * @param rgba Source component array.
          */
-        ScreenFade@ SetColour2( uint8[] rgba ) {
+        ScreenFade@ SetColour2( uint8[] rgba )
+        {
             return this.SetColor( rgba, this.m_colour2 );
         }
 
@@ -457,7 +503,7 @@ namespace Player
                         array<ScreenFade@>@ fades = ScreenFade::GetPlayerFadeQueue( player );
 
                         // Queue fade if no priority.
-                        if( this.Priority <= effect.Priority )
+                        if( this.Priority < effect.Priority )
                         {
                             // Let multiple instances as may be intentional by the scripter.
                             // if( fades.findByRef( this ) < 0 )
@@ -468,7 +514,7 @@ namespace Player
 
                     if( ( effect.flags & FFADE::FFADE_INMUTABLE ) != 0 )
                     {
-                        // We don't have enough priority to override.
+                        // Only a strictly higher-priority fade may replace an immutable fade.
                         if( effect.Priority > this.Priority )
                         {
                             continue;
@@ -566,8 +612,28 @@ void __Player_ScreenFade_Loop__()
 
         Player::ScreenFade@ effect = Player::ScreenFade::GetPlayerFade( id );
 
-        if( effect !is null && effect.Sent && g_Engine.time > effect.FadeEndTime )
-            @effect = null;
+        if( effect !is null && effect.Sent )
+        {
+            if( effect.IsStayOut ) // FFADE_STAYOUT
+            {
+                array<Player::ScreenFade@>@ fades = Player::ScreenFade::GetPlayerFadeQueue( player );
+
+                if( fades !is null && fades.length() > 0 )
+                {
+                    Player::ScreenFade@ fnext = fades[0];
+
+                    if( fnext !is null && fnext.Priority >= effect.Priority )
+                    {
+                        @effect = null;
+                    }
+                }
+            }
+            else if( g_Engine.time > effect.FadeEndTime )
+            {
+                @effect = null;
+                Player::ScreenFade::m_CurrentFading.delete(id);
+            }
+        }
 
         if( effect is null )
         {
