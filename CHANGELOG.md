@@ -1,3 +1,6 @@
+# 28/11/2026
+- Added Player::ClientPrediction utility to get client's latency and sync temporary entities.
+
 # 24/11/2026
 - Added Player::ScreenFade class builder for ease of use of concurrent screen fade effects with additional settings.
 
