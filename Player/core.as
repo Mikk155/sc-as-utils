@@ -23,6 +23,7 @@
 **/
 
 #include "ChatColor"
+#include "ClientPrediction"
 #include "Colormap"
 #include "GetUniqueID"
 #include "FindPlayerBySteamID"
