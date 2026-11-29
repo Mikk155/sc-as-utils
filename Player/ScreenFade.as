@@ -598,7 +598,7 @@ void __Player_ScreenFade_Loop__()
                 case 1:
                 {
                     // Div hold time if given for a better transition.
-                    float holdTime = ( holdTime > 0.0f ? ( effect.FadeHoldTime / 2 ) : effect.FadeHoldTime );
+                    float holdTime = ( effect.FadeHoldTime > 0.0f ? ( effect.FadeHoldTime / 2 ) : effect.FadeHoldTime );
 
                     if( g_Engine.time >= ( effect.FadeStartTime + effect.FadeInTime + holdTime ) )
                     {
