@@ -22,5 +22,5 @@
 *   SOFTWARE.
 **/
 
+#include "ColorMap"
 #include "FixedUnsigned16"
-#include "HUE"

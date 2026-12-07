@@ -22,6 +22,7 @@
 *   SOFTWARE.
 **/
 
+#include "Colormap"
 #include "Create"
 #include "Entity"
 #include "IsFacing"

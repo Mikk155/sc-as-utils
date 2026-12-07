@@ -27,7 +27,7 @@ namespace fmt
     /**
     *   @brief Converts between normalized hue values and RGB colors.
     **/
-    namespace HUE
+    namespace hue
     {
         /**
         *   @brief Converts a normalized hue into RGB components.

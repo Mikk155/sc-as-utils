@@ -1,3 +1,6 @@
+# 7/12/2026
+- Added new classes ColorMap and HueColor to the fmt folder to convert from/to RGB/colormap entvar.
+
 # 28/11/2026
 - Added Player::ClientPrediction utility to get client's latency and sync temporary entities.
 - Added ft::HUE namespace to convert RGB to/from HUE color (Player colormap entvar)
