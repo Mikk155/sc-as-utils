@@ -45,6 +45,11 @@ class HueColor
         fmt::hue::convert( color.r, color.g, color.b, this.Color );
     }
 
+    void opAssign( HueColor& color )
+    {
+        this.Color = color.Color;
+    }
+
     void opAssign( int[] color )
     {
         fmt::hue::convert( color[0], color[1], color[2], this.Color );
