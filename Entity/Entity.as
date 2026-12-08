@@ -284,7 +284,7 @@ class Entity
      */
     bool get_Valid() property
     {
-        if( !this.m_EHandle.IsValid() )
+        if( !this.m_EHandle.IsValid() || this.m_EHandle.GetEntity() is null )
         {
             // Clear all handles before accessing to them or the game will crash by invalid memory corruption.
             this.Clear();
