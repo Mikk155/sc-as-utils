@@ -337,7 +337,7 @@ class Entity
     {
         if( this.Valid && this.m_edict is null )
         {
-            @this.m_edict = this.m_CBaseEntity.edict();
+            @this.m_edict = this.toEntity.edict();
         }
         return this.m_edict;
     }
@@ -350,7 +350,7 @@ class Entity
     {
         if( this.Valid && this.m_entvars is null )
         {
-            @this.m_entvars = this.m_CBaseEntity.pev;
+            @this.m_entvars = this.toEntity.pev;
         }
         return this.m_entvars;
     }
