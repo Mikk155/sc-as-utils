@@ -16,7 +16,7 @@ parser: argparse.ArgumentParser;
 global arguments;
 arguments: argparse.Namespace;
 
-SUBMODULE_URL: str = "https://github.com/Mikk155/sc-as-utils/blob/main";
+SUBMODULE_URL: str = "https://github.com/Sven-Community/as-utils/blob/main";
 
 def InlineList( value: str ) -> list[str]:
 
