@@ -1,4 +1,4 @@
-# sc-as-utils
+# as-utils
 Sven Co-op AngelScript utility files for using in various projects.
 
 ## Using this repository as a Git submodule
@@ -11,7 +11,7 @@ contents of this repository inside that directory (for example,
 `mikk155/README.md`):
 
 ```sh
-git submodule add https://github.com/Mikk155/sc-as-utils mikk155
+git submodule add https://github.com/Sven-Community/as-utils mikk155
 ```
 
 If your repository has a `scripts/maps` or `scripts/plugins` directory, you can
